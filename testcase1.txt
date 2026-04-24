@@ -1,0 +1,136 @@
+whoami
+w
+last
+uname -a
+hostname
+uptime
+sudo groupadd developers
+sudo groupadd qa
+cat /etc/group
+sudo useradd -m -G developers aman
+sudo useradd -m -G developers ritu
+sudo useradd -m -G qa karan
+id aman
+id ritu
+id karan
+sudo userdel -r ritu
+id ritu
+
+---------------------------
+output:
+ram@NITRO-1613:~$ ls
+Strain  devops01  devops_grp  index.html  project
+ram@NITRO-1613:~$ cd project
+ram@NITRO-1613:~/project$ ls
+hotel.txt  names.txt  roolno.txt
+ram@NITRO-1613:~/project$ cd ..
+ram@NITRO-1613:~$ cd devops01
+ram@NITRO-1613:~/devops01$ ls
+asset  index.html
+ram@NITRO-1613:~/devops01$ cd ..
+ram@NITRO-1613:~$ whoami
+ram
+ram@NITRO-1613:~$ w
+ 08:30:34 up 0 min,  1 user,  load average: 0.00, 0.00, 0.00
+USER     TTY      FROM             LOGIN@   IDLE   JCPU   PCPU  WHAT
+ram      pts/1    -                08:29   54.00s  0.01s  0.01s -bash
+ram@NITRO-1613:~$ who
+ram      pts/1        2026-04-24 08:29
+ram@NITRO-1613:~$ last
+reboot   system boot  6.6.87.2-microso Fri Apr 24 08:29   still running
+reboot   system boot  6.6.87.2-microso Thu Apr 23 17:24 - 20:12  (02:47)
+reboot   system boot  6.6.87.2-microso Fri Apr 17 10:10 - 11:17  (01:06)
+reboot   system boot  6.6.87.2-microso Thu Apr 16 18:55 - 20:13  (01:17)
+reboot   system boot  6.6.87.2-microso Mon Apr  6 10:10 - 11:17  (01:06)
+reboot   system boot  6.6.87.2-microso Mon Mar 30 09:04 - 11:24  (02:20)
+reboot   system boot  6.6.87.2-microso Fri Mar 27 10:31 - 11:24 (3+00:52)
+reboot   system boot  6.6.87.2-microso Mon Mar 16 10:02 - 11:20  (01:17)
+reboot   system boot  6.6.87.2-microso Thu Feb 26 09:11 - 09:38  (00:27)
+reboot   system boot  6.6.87.2-microso Mon Feb 23 10:26 - 12:37  (02:10)
+reboot   system boot  6.6.87.2-microso Fri Feb 20 10:00 - 11:18  (01:18)
+reboot   system boot  6.6.87.2-microso Fri Feb 13 10:22 - 18:06  (07:43)
+reboot   system boot  6.6.87.2-microso Mon Feb  9 10:20 - 11:16  (00:56)
+reboot   system boot  6.6.87.2-microso Sun Feb  8 17:49 - 19:15  (01:25)
+reboot   system boot  6.6.87.2-microso Sat Feb  7 18:15 - 19:20  (01:04)
+reboot   system boot  6.6.87.2-microso Mon Feb  2 16:38 - 18:35  (01:57)
+reboot   system boot  6.6.87.2-microso Mon Feb  2 16:36 - 16:38  (00:02)
+
+wtmp begins Mon Feb  2 16:36:28 2026
+ram@NITRO-1613:~$ uname -a
+Linux NITRO-1613 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+ram@NITRO-1613:~$ hostname
+NITRO-1613
+ram@NITRO-1613:~$ uptime
+ 08:31:42 up 2 min,  1 user,  load average: 0.00, 0.00, 0.00
+ram@NITRO-1613:~$ cat /etc/group
+root:x:0:
+daemon:x:1:
+bin:x:2:
+sys:x:3:
+adm:x:4:syslog,ram
+tty:x:5:
+disk:x:6:
+lp:x:7:
+mail:x:8:
+news:x:9:
+uucp:x:10:
+man:x:12:
+proxy:x:13:
+kmem:x:15:
+dialout:x:20:
+fax:x:21:
+voice:x:22:
+cdrom:x:24:ram
+floppy:x:25:
+tape:x:26:
+sudo:x:27:ram
+audio:x:29:
+dip:x:30:ram
+www-data:x:33:
+backup:x:34:
+operator:x:37:
+list:x:38:
+irc:x:39:
+src:x:40:
+shadow:x:42:
+utmp:x:43:
+video:x:44:
+sasl:x:45:
+plugdev:x:46:ram
+staff:x:50:
+games:x:60:
+users:x:100:ram,pratik
+nogroup:x:65534:
+systemd-journal:x:999:
+systemd-network:x:998:
+crontab:x:997:
+systemd-timesync:x:996:
+input:x:995:
+sgx:x:994:
+kvm:x:993:
+render:x:992:
+messagebus:x:101:
+syslog:x:102:
+systemd-resolve:x:991:
+uuidd:x:103:
+_ssh:x:104:
+landscape:x:105:
+polkitd:x:990:
+admin:x:106:
+netdev:x:107:
+ram:x:1000:
+pratik:x:1001:
+developers:x:1002:
+qa:x:1003:
+docker:x:1004:ram
+ram@NITRO-1613:~$ sudo useradd -m -G developers aman
+[sudo] password for ram:
+useradd: user 'aman' already exists
+ram@NITRO-1613:~$ id aman
+uid=1002(aman) gid=1002(developers) groups=1002(developers)
+ram@NITRO-1613:~$ id ritu
+id: ‘ritu’: no such user
+ram@NITRO-1613:~$ id karan
+uid=1004(karan) gid=1003(qa) groups=1003(qa)
+ram@NITRO-1613:~$ id ritu
+id: ‘ritu’: no such user
